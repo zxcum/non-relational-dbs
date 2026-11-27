@@ -1,0 +1,158 @@
+# Кластер OpenSearch из трех узлов: два hot и один warm
+# плюс dashboards, nginx, fluent-bit, prometheus и grafana
+
+x-opensearch: &opensearch
+  image: lab2-opensearch:${OPENSEARCH_VERSION}
+  ulimits:
+    memlock:
+      soft: -1
+      hard: -1
+    nofile:
+      soft: 65536
+      hard: 65536
+  networks:
+    - lab2
+  restart: unless-stopped
+
+services:
+  os-hot1:
+    <<: *opensearch
+    # образ собирается один раз здесь, остальные узлы используют его же
+    build:
+      context: .
+      args:
+        OPENSEARCH_VERSION: ${OPENSEARCH_VERSION}
+    container_name: os-hot1
+    environment:
+      - node.name=os-hot1
+      - node.attr.temp=hot
+      - bootstrap.memory_lock=true
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+      - DISABLE_INSTALL_DEMO_CONFIG=true
+    volumes:
+      - os-hot1-data:/usr/share/opensearch/data
+      - ./config/opensearch.yml:/usr/share/opensearch/config/opensearch.yml
+      - ./config/internal_users.yml:/usr/share/opensearch/config/opensearch-security/internal_users.yml
+      - ./certs/root-ca.pem:/usr/share/opensearch/config/certs/root-ca.pem
+      - ./certs/os-hot1.pem:/usr/share/opensearch/config/certs/node.pem
+      - ./certs/os-hot1-key.pem:/usr/share/opensearch/config/certs/node-key.pem
+      - ./certs/admin.pem:/usr/share/opensearch/config/certs/admin.pem
+      - ./certs/admin-key.pem:/usr/share/opensearch/config/certs/admin-key.pem
+    ports:
+      - "9200:9200"
+
+  os-hot2:
+    <<: *opensearch
+    container_name: os-hot2
+    environment:
+      - node.name=os-hot2
+      - node.attr.temp=hot
+      - bootstrap.memory_lock=true
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+      - DISABLE_INSTALL_DEMO_CONFIG=true
+    volumes:
+      - os-hot2-data:/usr/share/opensearch/data
+      - ./config/opensearch.yml:/usr/share/opensearch/config/opensearch.yml
+      - ./config/internal_users.yml:/usr/share/opensearch/config/opensearch-security/internal_users.yml
+      - ./certs/root-ca.pem:/usr/share/opensearch/config/certs/root-ca.pem
+      - ./certs/os-hot2.pem:/usr/share/opensearch/config/certs/node.pem
+      - ./certs/os-hot2-key.pem:/usr/share/opensearch/config/certs/node-key.pem
+
+  os-warm1:
+    <<: *opensearch
+    container_name: os-warm1
+    environment:
+      - node.name=os-warm1
+      - node.attr.temp=warm
+      - bootstrap.memory_lock=true
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+      - DISABLE_INSTALL_DEMO_CONFIG=true
+    volumes:
+      - os-warm1-data:/usr/share/opensearch/data
+      - ./config/opensearch.yml:/usr/share/opensearch/config/opensearch.yml
+      - ./config/internal_users.yml:/usr/share/opensearch/config/opensearch-security/internal_users.yml
+      - ./certs/root-ca.pem:/usr/share/opensearch/config/certs/root-ca.pem
+      - ./certs/os-warm1.pem:/usr/share/opensearch/config/certs/node.pem
+      - ./certs/os-warm1-key.pem:/usr/share/opensearch/config/certs/node-key.pem
+
+  dashboards:
+    image: opensearchproject/opensearch-dashboards:${OPENSEARCH_VERSION}
+    container_name: dashboards
+    environment:
+      - DASHBOARDS_PASS=${DASHBOARDS_PASS}
+    volumes:
+      - ./config/opensearch_dashboards.yml:/usr/share/opensearch-dashboards/config/opensearch_dashboards.yml
+      - ./certs/root-ca.pem:/usr/share/opensearch-dashboards/config/root-ca.pem
+    ports:
+      - "5601:5601"
+    networks:
+      - lab2
+    depends_on:
+      - os-hot1
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27
+    container_name: nginx
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/html:/usr/share/nginx/html
+      - nginx-logs:/var/log/nginx_json
+    ports:
+      - "8080:80"
+    networks:
+      - lab2
+    restart: unless-stopped
+
+  fluent-bit:
+    image: fluent/fluent-bit:3.2
+    container_name: fluent-bit
+    environment:
+      - WRITER_USER=${WRITER_USER}
+      - WRITER_PASS=${WRITER_PASS}
+    volumes:
+      - ./fluent-bit/fluent-bit.conf:/fluent-bit/etc/fluent-bit.conf
+      - ./fluent-bit/parsers.conf:/fluent-bit/etc/parsers.conf
+      - ./certs/root-ca.pem:/fluent-bit/etc/root-ca.pem
+      - nginx-logs:/var/log/nginx_json:ro
+    networks:
+      - lab2
+    depends_on:
+      - nginx
+      - os-hot1
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    container_name: prometheus
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./certs/root-ca.pem:/etc/prometheus/root-ca.pem
+    ports:
+      - "9090:9090"
+    networks:
+      - lab2
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    container_name: grafana
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards
+    ports:
+      - "3000:3000"
+    networks:
+      - lab2
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+  os-hot1-data:
+  os-hot2-data:
+  os-warm1-data:
+  nginx-logs:
+
+networks:
+  lab2:
