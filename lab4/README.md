@@ -206,6 +206,4 @@ Granules: 10/109
 - [MergeTree](https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree) (ключ сортировки, партиции, TTL)
 - [SummingMergeTree](https://clickhouse.com/docs/engines/table-engines/mergetree-family/summingmergetree)
 - [LowCardinality](https://clickhouse.com/docs/sql-reference/data-types/lowcardinality)
-- [Материализованные представления](https://clickhouse.com/docs/materialized-view/incremental-materialized-view)
 - [Как правильно вставлять данные](https://clickhouse.com/docs/best-practices/selecting-an-insert-strategy)
-- [ClickHouse и Grafana](https://clickhouse.com/docs/integrations/grafana)
