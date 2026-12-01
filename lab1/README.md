@@ -191,8 +191,5 @@ shop:
 ## Документация
 
 - [Установка MongoDB на Ubuntu](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/)
-- [Включение авторизации](https://www.mongodb.com/docs/manual/tutorial/configure-scram-client-authentication/)
 - [Свои роли](https://www.mongodb.com/docs/manual/core/security-user-defined-roles/) и [список действий для привилегий](https://www.mongodb.com/docs/manual/reference/privilege-actions/)
 - [mongodump](https://www.mongodb.com/docs/database-tools/mongodump/), [mongorestore](https://www.mongodb.com/docs/database-tools/mongorestore/)
-- [percona/mongodb_exporter](https://github.com/percona/mongodb_exporter)
-- [Provisioning в Grafana](https://grafana.com/docs/grafana/latest/administration/provisioning/)
