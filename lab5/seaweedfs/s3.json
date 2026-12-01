@@ -1,0 +1,14 @@
+{
+  "identities": [
+    {
+      "name": "app",
+      "credentials": [
+        {
+          "accessKey": "lab5_access_key",
+          "secretKey": "lab5_secret_key_12345"
+        }
+      ],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    }
+  ]
+}
