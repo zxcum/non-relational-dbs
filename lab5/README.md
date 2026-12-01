@@ -213,5 +213,3 @@ http://localhost:8333/files/ivan/2026-11-26/c60bfc5229d34a0792dd64c577881039-hel
 
 - [S3 API в SeaweedFS](https://github.com/seaweedfs/seaweedfs/wiki/Amazon-S3-API)
 - [Временные ссылки в boto3](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/s3-presigned-urls.html)
-- [Сценарии k6](https://grafana.com/docs/k6/latest/using-k6/scenarios/)
-- [Конфигурация Prometheus](https://prometheus.io/docs/prometheus/latest/configuration/configuration/)
