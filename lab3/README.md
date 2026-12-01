@@ -160,6 +160,3 @@ Retry-After: 10
 
 - [INCR, раздел "Pattern: rate limiter"](https://redis.io/docs/latest/commands/incr/) - оттуда взят сам подход
 - [Lua скрипты в Redis](https://redis.io/docs/latest/develop/programmability/eval-intro/)
-- [Политики вытеснения ключей](https://redis.io/docs/latest/develop/reference/eviction/)
-- [oliver006/redis_exporter](https://github.com/oliver006/redis_exporter)
-- [Сценарии k6](https://grafana.com/docs/k6/latest/using-k6/scenarios/)
