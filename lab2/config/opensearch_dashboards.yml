@@ -1,0 +1,9 @@
+server.host: "0.0.0.0"
+opensearch.hosts: ["https://os-hot1:9200", "https://os-hot2:9200"]
+opensearch.ssl.verificationMode: full
+opensearch.ssl.certificateAuthorities: ["/usr/share/opensearch-dashboards/config/root-ca.pem"]
+opensearch.username: "kibanaserver"
+opensearch.password: "${DASHBOARDS_PASS}"
+opensearch.requestHeadersAllowlist: ["authorization", "securitytenant"]
+opensearch_security.multitenancy.enabled: false
+opensearch_security.cookie.secure: false

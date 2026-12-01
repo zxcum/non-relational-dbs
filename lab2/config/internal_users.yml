@@ -1,0 +1,19 @@
+---
+# встроенные пользователи. Хэши сделаны через plugins/opensearch-security/tools/hash.sh
+# пароли записаны в .env
+
+_meta:
+  type: "internalusers"
+  config_version: 2
+
+admin:
+  hash: "$2y$12$s2xTWF88zLyUPs10R1O.EuocUiBLtNl0Pou3w6GG9wMcb4XA4WcRG"
+  reserved: true
+  backend_roles:
+    - "admin"
+  description: "администратор кластера"
+
+kibanaserver:
+  hash: "$2y$12$8aWBYjLC0Q32tm72XMZH9Oz0nPJv9Rew.yjfUKF3VBDw6gI20twDO"
+  reserved: true
+  description: "пользователь для opensearch dashboards"
