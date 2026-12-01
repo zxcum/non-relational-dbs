@@ -267,14 +267,9 @@ index           prirep state   node
 
 ## Документация
 
-- [Запуск OpenSearch в Docker](https://docs.opensearch.org/latest/install-and-configure/install-opensearch/docker/)
 - [Создание кластера, раздел про hot-warm](https://docs.opensearch.org/latest/tuning-your-cluster/creating-a-cluster/)
 - [Генерация сертификатов](https://docs.opensearch.org/latest/security/configuration/generate-certificates/), [настройка TLS](https://docs.opensearch.org/latest/security/configuration/tls/)
-- [TLS для Dashboards](https://docs.opensearch.org/latest/install-and-configure/install-dashboards/tls/)
 - [Security REST API](https://docs.opensearch.org/latest/security/access-control/api/), [список прав](https://docs.opensearch.org/latest/security/access-control/permissions/)
 - [Data streams](https://docs.opensearch.org/latest/im-plugin/data-streams/)
 - [Политики ISM](https://docs.opensearch.org/latest/im-plugin/ism/policies/), [настройки ISM](https://docs.opensearch.org/latest/im-plugin/ism/settings/)
-- [log_format в nginx](https://nginx.org/en/docs/http/ngx_http_log_module.html)
 - [Выход opensearch в Fluent Bit](https://docs.fluentbit.io/manual/pipeline/outputs/opensearch)
-- [opensearch-prometheus-exporter](https://github.com/opensearch-project/opensearch-prometheus-exporter)
-- [Конфигурация Prometheus](https://prometheus.io/docs/prometheus/latest/configuration/configuration/)
